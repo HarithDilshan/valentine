@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love ♥</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #fef9f3;
+            --rose: #d4989d;
+            --deep-rose: #b87d82;
+            --sage: #8b9d8a;
+            --charcoal: #3a3432;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, var(--cream) 0%, #fff5f0 100%);
+            color: var(--charcoal);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating hearts animation */
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0;
+            animation: float-up 6s ease-in infinite;
+            color: var(--rose);
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            max-width: 800px;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .decorative-border {
+            border: 2px solid var(--rose);
+            padding: 50px;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 60px rgba(212, 152, 157, 0.2);
+            border-radius: 4px;
+            position: relative;
+        }
+
+        .decorative-border::before,
+        .decorative-border::after {
+            content: '❦';
+            position: absolute;
+            font-size: 36px;
+            color: var(--deep-rose);
+            opacity: 0.6;
+        }
+
+        .decorative-border::before {
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .decorative-border::after {
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%) rotate(180deg);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 400;
+            color: var(--deep-rose);
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+            animation: titleGlow 2s ease-in-out 0.5s both;
+        }
+
+        @keyframes titleGlow {
+            from {
+                opacity: 0;
+                letter-spacing: 10px;
+            }
+            to {
+                opacity: 1;
+                letter-spacing: 2px;
+            }
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            font-style: italic;
+            color: var(--sage);
+            margin-bottom: 40px;
+            animation: fadeIn 2s ease-out 1s both;
+        }
+
+        .message {
+            font-size: 1.4rem;
+            line-height: 2;
+            color: var(--charcoal);
+            margin: 40px 0;
+            animation: fadeIn 2s ease-out 1.5s both;
+        }
+
+        .message p {
+            margin-bottom: 24px;
+        }
+
+        .signature {
+            font-size: 1.8rem;
+            font-style: italic;
+            color: var(--deep-rose);
+            margin-top: 50px;
+            animation: fadeIn 2s ease-out 2s both;
+        }
+
+        .question-section {
+            margin-top: 40px;
+            animation: fadeIn 2s ease-out 2.2s both;
+        }
+
+        .question {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--deep-rose);
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+
+        .hint {
+            font-size: 1rem;
+            color: var(--sage);
+            font-style: italic;
+            margin-bottom: 30px;
+            opacity: 0.8;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 30px;
+            position: relative;
+            min-height: 60px;
+        }
+
+        button {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            padding: 15px 40px;
+            border: 2px solid;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .yes-btn {
+            background: var(--deep-rose);
+            color: white;
+            border-color: var(--deep-rose);
+        }
+
+        .yes-btn:hover {
+            background: var(--rose);
+            border-color: var(--rose);
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(212, 152, 157, 0.4);
+        }
+
+        .no-btn {
+            background: white;
+            color: var(--charcoal);
+            border-color: var(--charcoal);
+            position: absolute;
+            transition: all 0.2s ease;
+        }
+
+        .no-btn:hover {
+            background: #f5f5f5;
+        }
+
+        .success-message {
+            display: none;
+            margin-top: 40px;
+            animation: celebrationPop 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        @keyframes celebrationPop {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .celebration {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--deep-rose);
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .success-message p {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .heart-pulse {
+            display: inline-block;
+            font-size: 2rem;
+            color: var(--rose);
+            animation: pulse 1.5s ease-in-out infinite;
+            margin: 30px 0;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            .decorative-border {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .message {
+                font-size: 1.2rem;
+                line-height: 1.8;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="decorative-border">
+            <h1>To Upeksha Vimathi</h1>
+            <p class="subtitle">Happy Valentine's Day</p>
+            
+            <div class="message">
+                <p>Every day with you feels like a celebration of love.</p>
+                <p>You are my sunshine, my inspiration, and my greatest adventure.</p>
+                <p>Thank you for filling my life with joy, laughter, and endless love.</p>
+            </div>
+            
+            <div class="heart-pulse">♥</div>
+            
+            <div class="question-section" id="questionSection">
+                <h2 class="question">Will you be my Valentine?</h2>
+                <p class="hint">(Hint: The "No" button is a bit shy... 😉)</p>
+                <div class="buttons">
+                    <button class="yes-btn" id="yesBtn">Yes! ♥</button>
+                    <button class="no-btn" id="noBtn">No</button>
+                </div>
+            </div>
+            
+            <div class="success-message" id="successMessage">
+                <h2 class="celebration">Yay! You made my heart soar! 🎉</h2>
+                <p>You've just made me the happiest person in the world!</p>
+                <p>I promise to love you more with each passing day.</p>
+                <p class="signature">Forever yours ♥</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = '♥';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+        }
+        
+        // Generate hearts periodically
+        setInterval(createHeart, 800);
+        
+        // Initial hearts
+        for(let i = 0; i < 5; i++) {
+            setTimeout(createHeart, i * 200);
+        }
+
+        // Interactive buttons
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const questionSection = document.getElementById('questionSection');
+        const successMessage = document.getElementById('successMessage');
+
+        // Make No button run away
+        noBtn.addEventListener('mouseover', function() {
+            const buttonRect = noBtn.getBoundingClientRect();
+            const containerRect = questionSection.getBoundingClientRect();
+            
+            // Calculate random position within container
+            const maxX = containerRect.width - buttonRect.width - 40;
+            const maxY = 200; // Limit vertical movement
+            
+            const randomX = Math.random() * maxX - maxX/2;
+            const randomY = Math.random() * maxY - maxY/2;
+            
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        });
+
+        // Handle Yes button click
+        yesBtn.addEventListener('click', function() {
+            questionSection.style.display = 'none';
+            successMessage.classList.add('show');
+            
+            // Create celebration hearts
+            for(let i = 0; i < 20; i++) {
+                setTimeout(createHeart, i * 100);
+            }
+        });
+
+        // Prevent No button from being clicked (extra safety)
+        noBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            const randomX = (Math.random() - 0.5) * 300;
+            const randomY = (Math.random() - 0.5) * 300;
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        });
+    </script>
+</body>
+</html>
